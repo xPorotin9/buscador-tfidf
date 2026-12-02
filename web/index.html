@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador TF-IDF</title>
+<meta name="description" content="Buscador de documentos con TF-IDF y BM25 sobre Reuters-21578 y Cranfield.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="barra">
+  <div class="contenedor barra-interior">
+    <div class="marca">
+      <span class="marca-nombre">Buscador TF-IDF</span>
+      <span class="marca-sub">Ramos (2003) aplicado a Reuters-21578 y Cranfield</span>
+    </div>
+    <nav class="pestanas" aria-label="Secciones">
+      <a href="#buscar" data-vista="buscar">Buscar</a>
+      <a href="#comparar" data-vista="comparar">Comparar métodos</a>
+      <a href="#metricas" data-vista="metricas">Métricas</a>
+    </nav>
+  </div>
+</header>
+
+<main class="contenedor">
+
+  <!-- Buscar -->
+  <section id="vista-buscar" class="vista">
+    <form id="form-buscar" class="formulario">
+      <label for="q" class="etiqueta">Consulta en inglés (los dos corpus están en inglés)</label>
+      <div class="fila-consulta">
+        <input id="q" name="q" autocomplete="off" value="the price of coffee in Colombia">
+        <button type="submit" class="boton">Buscar</button>
+      </div>
+      <div class="opciones">
+        <label>Corpus <select id="corpus" class="sel-corpus"></select></label>
+        <label>Método
+          <select id="metodo">
+            <option value="bm25">BM25</option>
+            <option value="tfidf_coseno">TF-IDF + coseno</option>
+            <option value="tfidf_ramos">TF-IDF de Ramos</option>
+            <option value="ingenuo">Ingenuo (solo frecuencia)</option>
+          </select>
+        </label>
+        <label>Resultados
+          <select id="k"><option>5</option><option selected>10</option><option>20</option></select>
+        </label>
+      </div>
+      <p class="ejemplos" data-para="q"></p>
+    </form>
+    <div id="resumen-buscar" class="resumen" hidden></div>
+    <div id="lista-buscar"></div>
+  </section>
+
+  <!-- Comparar -->
+  <section id="vista-comparar" class="vista" hidden>
+    <form id="form-comparar" class="formulario">
+      <div class="opciones opciones-abajo">
+        <label class="crece">Consulta en inglés
+          <input id="q2" autocomplete="off" value="the price of coffee in Colombia">
+        </label>
+        <label>Corpus <select id="corpus2" class="sel-corpus"></select></label>
+        <label>Izquierda
+          <select id="metodo-a">
+            <option value="ingenuo" selected>Ingenuo</option>
+            <option value="tfidf_ramos">TF-IDF de Ramos</option>
+            <option value="tfidf_coseno">TF-IDF + coseno</option>
+            <option value="bm25">BM25</option>
+          </select>
+        </label>
+        <label>Derecha
+          <select id="metodo-b">
+            <option value="ingenuo">Ingenuo</option>
+            <option value="tfidf_ramos">TF-IDF de Ramos</option>
+            <option value="tfidf_coseno">TF-IDF + coseno</option>
+            <option value="bm25" selected>BM25</option>
+          </select>
+        </label>
+        <button type="submit" class="boton">Comparar</button>
+      </div>
+      <p class="ejemplos" data-para="q2"></p>
+    </form>
+    <p id="resumen-comparar" class="lectura" hidden></p>
+    <div class="columnas">
+      <div id="col-a"></div>
+      <div id="col-b"></div>
+    </div>
+  </section>
+
+  <!-- Métricas -->
+  <section id="vista-metricas" class="vista" hidden>
+    <p class="lectura">Cada método se evaluó sobre las mismas consultas. En Reuters, un documento
+      cuenta como relevante si tiene la categoría objetivo de la consulta. En Cranfield se usan
+      las relevancias que marcaron expertos. Los valores se leen de
+      <code>resultados/metricas.json</code>, generado por <code>scripts/evaluar.py</code>.</p>
+    <div id="tablas-metricas"></div>
+    <p class="nota">El Recall@10 de Reuters es bajo en todos los métodos porque cada categoría tiene
+      decenas o cientos de noticias y el top-10 solo puede traer 10.</p>
+  </section>
+
+</main>
+
+<footer class="pie contenedor">
+  <p>Proyecto final de Tópicos Avanzados en Inteligencia Artificial, Universidad La Salle (Arequipa).
+     Basado en Ramos, J. (2003), <cite>Using TF-IDF to Determine Word Relevance in Document Queries</cite>.</p>
+  <p id="salud"></p>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[
+  {"consulta": "the price of coffee in Colombia", "categoria": "coffee"},
+  {"consulta": "gold mining output and bullion prices", "categoria": "gold"},
+  {"consulta": "OPEC crude oil production quotas", "categoria": "crude"},
+  {"consulta": "world sugar exports and raw sugar prices", "categoria": "sugar"},
+  {"consulta": "cocoa buffer stock of the international cocoa organization", "categoria": "cocoa"},
+  {"consulta": "Soviet Union purchases of US wheat", "categoria": "wheat"},
+  {"consulta": "shipping strike at the port and vessels delayed", "categoria": "ship"},
+  {"consulta": "central bank raises interest rates", "categoria": "interest"},
+  {"consulta": "copper mine production and smelter output", "categoria": "copper"},
+  {"consulta": "cotton crop estimates in the United States", "categoria": "cotton"},
+  {"consulta": "natural rubber agreement between producers and consumers", "categoria": "rubber"},
+  {"consulta": "tin council debt crisis", "categoria": "tin"},
+  {"consulta": "unemployment rate rises as jobless claims increase", "categoria": "jobs"},
+  {"consulta": "housing starts and new home sales", "categoria": "housing"},
+  {"consulta": "soybean crush and oilseed exports", "categoria": "oilseed"},
+  {"consulta": "natural gas pipeline reserves", "categoria": "nat-gas"},
+  {"consulta": "cattle and hog slaughter numbers", "categoria": "livestock"},
+  {"consulta": "dollar exchange rate intervention by central banks", "categoria": "money-fx"}
+]

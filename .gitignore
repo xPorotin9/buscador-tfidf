@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Datos descargados y generados (se recrean con scripts/descargar_datos.py)
+data/raw/
+data/processed/
+data/nltk_data/
+data/indice/
+
+.claude/

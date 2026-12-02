@@ -1,0 +1,8 @@
+.git
+__pycache__
+.pytest_cache
+data/raw
+data/processed
+data/nltk_data
+data/indice
+notebooks
