@@ -14,6 +14,9 @@ const FORMULAS = {
 };
 let INFO = null;
 
+// Clip de papel dibujado en SVG que sujeta cada hoja por el borde superior
+const CLIP = `<svg class="clip" viewBox="0 0 22 58" aria-hidden="true"><path d="M11 44V15a3 3 0 0 1 6 0v32a6 6 0 0 1-12 0V8a4.5 4.5 0 0 1 9 0v6" fill="none" stroke="var(--clip)" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+
 const $ = (sel) => document.querySelector(sel);
 
 
@@ -71,15 +74,16 @@ function filaResultado(r, metodo, corpus) {
     ? `<span>categoría Reuters: ${escapar(r.categorias.join(', '))}</span>` : '';
   return `
     <article class="resultado">
-      <div class="puesto">${r.puesto}</div>
+      ${CLIP}
+      <div class="pestana-doc"><b>puesto ${r.puesto}</b>${escapar(r.doc_id)}</div>
+      ${r.frase_exacta ? '<span class="sello" title="El documento contiene la consulta completa; su puntaje sube un 10 %">frase exacta</span>' : ''}
       <div class="cuerpo">
         <h2>${escapar(r.titulo || '(sin título)')}</h2>
-        <div class="meta"><span class="id">${escapar(r.doc_id)}</span>${cats}</div>
+        ${cats ? `<div class="meta">${cats}</div>` : ''}
         <p class="fragmento">${resaltar(r.fragmento)}</p>
       </div>
       <div class="pesos">
         <div class="total">puntaje <strong>${numero(r.puntaje)}</strong></div>
-        ${r.frase_exacta ? '<span class="frase">frase exacta (+10 %)</span>' : ''}
         ${terminos}
       </div>
     </article>`;
@@ -136,10 +140,12 @@ function columna(datos, otros, corpus) {
       </div>`;
   }).join('');
   return `
-    <div class="col-titulo" style="border-color:var(--${datos.metodo})">
-      <h2>${NOMBRES[datos.metodo]}</h2><span>${escapar(FORMULAS[datos.metodo])}</span>
-    </div>
-    ${filas || '<p class="vacio">Sin resultados.</p>'}`;
+    <div class="carpeta">
+      <div class="col-titulo" style="background:var(--${datos.metodo})">
+        <h2>${NOMBRES[datos.metodo]}</h2><span>${escapar(FORMULAS[datos.metodo])}</span>
+      </div>
+      ${filas || '<p class="vacio">Sin resultados.</p>'}
+    </div>`;
 }
 
 async function comparar(ev) {
@@ -187,9 +193,10 @@ async function cargarMetricas() {
           <span>${v['precision@10'].toFixed(3)}</span></div>`).join('');
       return `
         <section class="bloque-metricas">
+          ${CLIP}
           <div>
             <h2>${escapar(c.nombre)}</h2>
-            <p class="det">${c.n_documentos.toLocaleString('es-PE').replace(/[.,]/g, ' ')} documentos, ${c.n_consultas} consultas. En negrita el mejor valor de cada columna.</p>
+            <p class="det">${c.n_documentos.toLocaleString('es-PE').replace(/[.,]/g, ' ')} documentos, ${c.n_consultas} consultas. Resaltado el mejor valor de cada columna.</p>
             <div class="tabla-caja"><table>
               <thead><tr><th>Método</th>${columnas.map((m) => `<th>${etiquetas[m] || m}</th>`).join('')}</tr></thead>
               <tbody>${filas}</tbody>
