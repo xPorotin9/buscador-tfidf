@@ -31,13 +31,26 @@ class Metodo:
     descripcion = ""
     minusculas = True
 
-    def __init__(self, docs: list[dict], bono_frase: float = 0.1):
-        self.docs = docs
+    def __init__(self, docs: list[dict], bono_frase: float = 0.1, normalizados: list[str] | None = None):
         self.bono_frase = bono_frase
         self.ids = [d["doc_id"] for d in docs]
         self.textos = [f"{d['titulo']} {d['texto']}" for d in docs]
-        self.normalizados = [" " + pp.normalizar(t) + " " for t in self.textos]
         self._indexar()
+        del self.textos  # solo se necesitan para construir el índice
+        self.adjuntar(docs, normalizados)
+
+    # Los documentos y sus textos normalizados se comparten entre los cuatro
+    # métodos de un corpus, así hay una sola copia en memoria y no se guardan
+    # dentro de cada índice en disco.
+    def adjuntar(self, docs: list[dict], normalizados: list[str] | None = None):
+        self.docs = docs
+        self.normalizados = normalizados if normalizados is not None else textos_normalizados(docs)
+
+    def __getstate__(self):
+        estado = self.__dict__.copy()
+        estado.pop("docs", None)
+        estado.pop("normalizados", None)
+        return estado
 
     # Cada subclase implementa estas tres piezas
     def _indexar(self):
@@ -185,7 +198,9 @@ class TfidfRamos(_Conteo):
         n_docs = self.F.shape[0]
         df = np.diff(self.F.indptr)  # en CSC, documentos por columna
         self.idf = np.log(n_docs / np.maximum(df, 1))
-        return self.F @ sparse.diags(self.idf)
+        W = (self.F @ sparse.diags(self.idf)).tocsc()
+        del self.F  # con los pesos basta para buscar
+        return W
 
 
 # ---------------------------------------------------------------------------
@@ -288,6 +303,11 @@ def _mapa_raices(consulta: str) -> dict[str, str]:
 
 def _mostrar(termino: str, mapa: dict[str, str]) -> str:
     return " ".join(mapa.get(p, p) for p in termino.split())
+
+
+def textos_normalizados(docs: list[dict]) -> list[str]:
+    """Título + texto normalizados, con espacios a los lados para buscar la frase exacta."""
+    return [" " + pp.normalizar(f"{d['titulo']} {d['texto']}") + " " for d in docs]
 
 
 METODOS = {m.nombre: m for m in (Ingenuo, TfidfRamos, TfidfCoseno, BM25)}
