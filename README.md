@@ -12,7 +12,9 @@ Escribes una consulta en inglés y el sistema devuelve los documentos más relev
 
 > Ramos, J. (2003). *Using TF-IDF to Determine Word Relevance in Document Queries*. Rutgers University.
 
-**Demo:** [pendiente: URL de Hugging Face Spaces]
+**Demo:** https://buscador-tfidf.onrender.com
+
+La demo usa el plan gratuito de Render: si nadie la visita durante unos 15 minutos se suspende, y la primera visita después tarda alrededor de un minuto en responder.
 
 ## Qué hace
 
@@ -133,7 +135,11 @@ Normalización (minúsculas y limpieza de signos), tokenización, eliminación d
 
 ## Despliegue
 
-El `Dockerfile` instala las dependencias, descarga los datos, construye los índices y arranca `uvicorn` en el puerto 7860. Para Hugging Face Spaces hay que crear un Space con SDK Docker y subir este repositorio. El bloque YAML al inicio de este README configura el Space.
+El `Dockerfile` instala las dependencias, descarga los datos, construye los índices y arranca `uvicorn` en el puerto 7860.
+
+La demo está en Render como Web Service con runtime Docker, plan Free (512 MB de RAM) y la variable `PORT=7860`. Render vuelve a desplegar en cada push a `main`. La app ocupa unos 350 MB porque los cuatro índices de un corpus comparten una sola copia de los documentos.
+
+El mismo `Dockerfile` sirve para Hugging Face Spaces con SDK Docker; el bloque YAML al inicio de este README configura el Space. Ese tipo de Space requiere el plan PRO.
 
 ## Integrantes
 
